@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"/>
+<link rel="icon" href="assets/logo.png"/>
+<title>Black Mamba | Fear None, Respect Few</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #050505;
+  color: #d4d4d4;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #1a3a1a;
+  color: #66bb6a;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a3a1a;
+  border-radius: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #66bb6a;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Navigation */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(5,5,5,0.9) 0%, transparent 100%);
+}
+
+.nav-logo {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.nav-logo span {
+  color: #66bb6a;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+  color: #66bb6a;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  filter: grayscale(0.8);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(5,5,5,0.3) 0%, #050505 80%);
+  z-index: 1;
+}
+
+.hero > *:not(.hero-bg):not(.hero-overlay) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-subtitle {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #66bb6a;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.hero-title {
+  font-size: clamp(48px, 12vw, 140px);
+  font-weight: 700;
+  letter-spacing: -4px;
+  line-height: 0.85;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.hero-title .green {
+  color: #66bb6a;
+}
+
+.hero-title .light {
+  font-weight: 300;
+  color: #888;
+}
+
+.hero-desc {
+  font-size: 15px;
+  font-weight: 300;
+  color: #999;
+  max-width: 540px;
+  line-height: 1.9;
+  margin-bottom: 40px;
+}
+
+.hero-motto {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #66bb6a;
+  opacity: 0.5;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #444;
+  animation: float 2s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* Origins */
+.origins {
+  padding: 140px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.origins-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.origins-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #66bb6a;
+  margin-bottom: 16px;
+}
+
+.origins-title {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 32px;
+}
+
+.origins-text p {
+  font-size: 15px;
+  font-weight: 300;
+  color: #777;
+  line-height: 2;
+  margin-bottom: 24px;
+}
+
+.origins-text p strong {
+  color: #d4d4d4;
+  font-weight: 500;
+}
+
+.origins-text p .highlight {
+  color: #66bb6a;
+  font-weight: 500;
+}
+
+.origins-symbol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 60px 40px;
+  border: 1px solid #1a1a1a;
+  background: radial-gradient(ellipse at center, #0d1a0d 0%, #050505 70%);
+  min-height: 400px;
+}
+
+.snake-symbol {
+  width: 120px;
+  height: 120px;
+  border: 2px solid #66bb6a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.snake-symbol::before {
+  content: '⬩';
+  font-size: 60px;
+  color: #66bb6a;
+  line-height: 1;
+}
+
+.snake-symbol::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(102, 187, 106, 0.2);
+  border-radius: 50%;
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0.1; }
+}
+
+.snake-symbol-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #66bb6a;
+  opacity: 0.6;
+  text-align: center;
+}
+
+/* Sections general */
+.section {
+  padding: 120px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #66bb6a;
+  margin-bottom: 16px;
+}
+
+.section-header {
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 64px;
+}
+
+/* Doctrine */
+.doctrine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: #1a1a1a;
+  border: 1px solid #1a1a1a;
+}
+
+.doctrine-item {
+  background: #050505;
+  padding: 48px 36px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.doctrine-icon {
+  font-size: 28px;
+  color: #66bb6a;
+  margin-bottom: 20px;
+}
+
+.doctrine-item h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.doctrine-item p {
+  font-size: 14px;
+  font-weight: 300;
+  color: #666;
+  line-height: 1.8;
+  flex-grow: 1;
+}
+
+/* Gallery */
+.gallery {
+  padding: 120px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: grayscale(0.6) brightness(0.7);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+  filter: grayscale(0) brightness(1);
+}
+
+.gallery-item.tall {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.gallery-item.wide {
+  grid-column: span 2;
+}
+
+.gallery-item .gallery-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 24px 20px;
+  background: linear-gradient(to top, rgba(5,5,5,0.9) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.gallery-item:hover .gallery-label {
+  opacity: 1;
+}
+
+.gallery-label span {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #66bb6a;
+}
+
+/* Operations */
+.ops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2px;
+  background: #1a1a1a;
+  border: 1px solid #1a1a1a;
+}
+
+.ops-item {
+  background: #050505;
+  padding: 48px 36px;
+  position: relative;
+  transition: background 0.4s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.ops-item:hover {
+  background: #0a140a;
+}
+
+.ops-item:hover .ops-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.ops-number {
+  font-size: 11px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.ops-category {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #66bb6a;
+  margin-bottom: 10px;
+}
+
+.ops-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.ops-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: #666;
+  line-height: 1.8;
+  flex-grow: 1;
+}
+
+.ops-arrow {
+  font-size: 18px;
+  color: #66bb6a;
+  opacity: 0;
+  transform: translate(-10px, 10px);
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+/* Full-width image banner */
+.image-banner {
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.5) brightness(0.4);
+}
+
+.image-banner .banner-label {
+  position: absolute;
+  bottom: 60px;
+  left: 48px;
+  z-index: 2;
+}
+
+.image-banner .banner-label h2 {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.image-banner .banner-label p {
+  font-size: 12px;
+  font-weight: 400;
+  color: #66bb6a;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Fronts */
+.fronts {
+  padding: 120px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid #1a1a1a;
+}
+
+.fronts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.front-item {
+  padding: 40px;
+  border: 1px solid #1a1a1a;
+  background: #080808;
+  transition: border-color 0.3s ease;
+}
+
+.front-item:hover {
+  border-color: #2a4a2a;
+}
+
+.front-item .front-icon {
+  font-size: 24px;
+  color: #66bb6a;
+  margin-bottom: 16px;
+}
+
+.front-item h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.front-item p {
+  font-size: 13px;
+  font-weight: 300;
+  color: #666;
+  line-height: 1.7;
+}
+
+.front-item.featured {
+  border-color: #2a4a2a;
+  position: relative;
+}
+
+.front-item.featured::before {
+  content: 'Hub';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  padding: 6px 14px;
+  background: #66bb6a;
+  color: #050505;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* The Pact */
+.pact {
+  padding: 120px 48px;
+  background: radial-gradient(ellipse at 50% 50%, #0d1a0d 0%, #050505 70%);
+  border-top: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.pact-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.pact-content h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.pact-content p {
+  font-size: 15px;
+  font-weight: 300;
+  color: #777;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.pact-content p strong {
+  color: #d4d4d4;
+  font-weight: 500;
+}
+
+.pact-content p .danger {
+  color: #66bb6a;
+  font-weight: 600;
+}
+
+.pact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.pact-detail-item {
+  padding: 32px;
+  border: 1px solid #1a1a1a;
+  background: #080808;
+}
+
+.pact-detail-item h4 {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #66bb6a;
+  margin-bottom: 10px;
+}
+
+.pact-detail-item p {
+  font-size: 14px;
+  font-weight: 300;
+  color: #888;
+  line-height: 1.7;
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  margin: 100px 0 0;
+}
+
+.stat-item {
+  background: #050505;
+  padding: 48px 32px;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: clamp(32px, 3vw, 48px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.stat-number .accent {
+  color: #66bb6a;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/* Identification */
+.identify {
+  padding: 100px 48px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.identify h2 {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.identify h2 strong {
+  font-weight: 600;
+  color: #66bb6a;
+}
+
+.identify p {
+  font-size: 15px;
+  font-weight: 300;
+  color: #666;
+  line-height: 1.9;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* CTA */
+.cta-section {
+  padding: 120px 48px;
+  text-align: center;
+  border-top: 1px solid #1a1a1a;
+}
+
+.cta-section h2 {
+  font-size: clamp(28px, 5vw, 60px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.cta-section .sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: #666;
+  max-width: 420px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 16px 48px;
+  border: 1px solid #66bb6a;
+  color: #66bb6a;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #66bb6a;
+  color: #050505;
+  border-color: #66bb6a;
+}
+
+/* Footer */
+footer {
+  padding: 80px 48px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+
+.footer-brand .logo {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.footer-brand .logo span {
+  color: #66bb6a;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  font-weight: 300;
+  color: #555;
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+.footer-col h4 {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.footer-col a,
+.footer-col p {
+  display: block;
+  font-size: 13px;
+  font-weight: 300;
+  color: #666;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+  color: #66bb6a;
+}
+
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid #1a1a1a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 300;
+  color: #444;
+}
+
+.footer-motto {
+  color: #66bb6a;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.footer-social {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.footer-social a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #66bb6a;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  color: #666;
+  font-size: 28px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color 0.3s ease;
+}
+
+.lightbox-close:hover {
+  color: #66bb6a;
+}
+
+/* Cursor glow */
+.cursor-glow {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(102, 187, 106, 0.04) 0%, transparent 70%);
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+}
+
+/* Fade in */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    padding: 20px 24px;
+    background: rgba(5,5,5,0.95);
+  }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #050505;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 15px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    z-index: 101;
+  }
+
+  .hero {
+    padding: 100px 24px 60px;
+  }
+
+  .origins {
+    padding: 80px 24px;
+  }
+
+  .origins-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .section {
+    padding: 80px 24px;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .gallery {
+    padding: 80px 24px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-item.tall,
+  .gallery-item.wide {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .doctrine-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ops-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ops-item {
+    min-height: 220px;
+    padding: 32px 24px;
+  }
+
+  .image-banner {
+    height: 40vh;
+  }
+
+  .image-banner .banner-label {
+    left: 24px;
+    bottom: 32px;
+  }
+
+  .fronts {
+    padding: 80px 24px;
+  }
+
+  .fronts-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pact {
+    padding: 80px 24px;
+  }
+
+  .pact-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 80px;
+  }
+
+  .identify {
+    padding: 60px 24px;
+  }
+
+  .cta-section {
+    padding: 80px 24px;
+  }
+
+  footer {
+    padding: 60px 24px 32px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav>
+  <a href="#home" class="nav-logo"><img src="assets/logo.png" alt="" style="height:20px;vertical-align:middle;margin-right:8px;">Black<span>Mamba</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#origins" onclick="closeMenu()">Origins</a></li>
+    <li><a href="#doctrine" onclick="closeMenu()">Doctrine</a></li>
+    <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+    <li><a href="#operations" onclick="closeMenu()">Operations</a></li>
+    <li><a href="#pact" onclick="closeMenu()">The Pact</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="assets/dsd.png" alt="">
+  </div>
+  <div class="hero-overlay"></div>
+  <img src="assets/logo.png" alt="Black Mamba" style="width:clamp(80px,12vw,160px);margin-bottom:24px;opacity:0.9;">
+  <p class="hero-subtitle">Tataviam Mountains — Zion City RP</p>
+  <h1 class="hero-title"><span class="light">Black</span><br><span class="green">Mamba</span></h1>
+  <p class="hero-desc">A cult-like brotherhood forged in the fires of the Tataviam Mountains. Operating deep within the streets of <strong style="color:#d4d4d4;font-weight:500;">Zion City RP</strong>.</p>
+  <p class="hero-motto">Fear None. Respect Few.</p>
+  <div class="hero-scroll">Descend</div>
+</section>
+
+<div style="padding:32px 48px;text-align:center;border-bottom:1px solid #1a1a1a;border-top:1px solid #1a1a1a;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <p style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#444;margin-bottom:10px;">Part of</p>
+  <img src="assets/zion.png" alt="Zion City RP" style="height:36px;width:auto;opacity:0.7;display:block;">
+</div>
+
+<section class="origins" id="origins">
+  <div class="origins-grid">
+    <div class="origins-text fade-in">
+      <p class="origins-label">Genesis</p>
+      <h2 class="origins-title">Born from<br>the shadows</h2>
+      <p>Emerging from the depths of the <strong>Tataviam Mountains</strong>, the Black Mamba was born out of deep disappointment with the city's corruption and moral decay. A group of kindred souls, united by a burning desire to <strong>cleanse the rot</strong> and rediscover ancient wisdom, ventured into the forgotten wilds.</p>
+      <p>There, they unearthed the legend of the <span class="highlight">Black Mamba</span> — a formidable snake deity that promised <strong>power and protection</strong> to its loyal guardians. This revelation ignited a fervor among the founders, transforming their ranks into something far greater than a crew.</p>
+      <p>They became a <strong>cult-like brotherhood</strong>. Bound by blood. Driven by ritual. Sworn to the deity that chose them.</p>
+    </div>
+    <div class="origins-symbol fade-in">
+      <img src="assets/logo.png" alt="Black Mamba" style="width:160px;margin-bottom:8px;opacity:0.85;">
+      <p class="snake-symbol-label">The Coiled Serpent<br>Sacred Mark of the Mamba</p>
+      <p style="font-size:12px;color:#555;text-align:center;line-height:1.7;max-width:240px;">Each member bears this brand — an unbreakable bond, a promise sealed in ink and blood.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="doctrine">
+  <p class="section-label fade-in">Doctrine</p>
+  <h2 class="section-header fade-in">The Code of the Mamba</h2>
+  <div class="doctrine-grid fade-in">
+    <div class="doctrine-item">
+      <div class="doctrine-icon">⬡</div>
+      <h3>Fear None</h3>
+      <p>We answer to no authority but our own. The city's rules mean nothing in the shadows we command. Power belongs to those who take it.</p>
+    </div>
+    <div class="doctrine-item">
+      <div class="doctrine-icon">⬢</div>
+      <h3>Respect Few</h3>
+      <p>Trust is earned in blood. Loyalty is proven through action. Few are worthy of the bond we share. The rest are beneath notice.</p>
+    </div>
+    <div class="doctrine-item">
+      <div class="doctrine-icon">⬩</div>
+      <h3>Blood Bound</h3>
+      <p>Every member is marked with the coiled serpent — a sacred tattoo that binds them to the deity and to the family. This mark cannot be undone. Once bound, always family.</p>
+    </div>
+  </div>
+
+  <div class="stats-row fade-in">
+    <div class="stat-item">
+      <div class="stat-number"><span class="accent">∞</span></div>
+      <div class="stat-label">Devotion</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1<span class="accent">3</span></div>
+      <div class="stat-label">Founders</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><span class="accent">7</span></div>
+      <div class="stat-label">Territories</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><span class="accent">⚔</span></div>
+      <div class="stat-label">Ritual Blade</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <p class="section-label fade-in">Archive</p>
+  <h2 class="section-header fade-in">In the field</h2>
+  <div class="gallery-grid fade-in">
+    <div class="gallery-item wide">
+      <img src="assets/Screenshot_2172.png" alt="Black Mamba operation" loading="lazy">
+      <div class="gallery-label"><span>Downtown op — nightfall</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Screenshot_1877.png" alt="Black Mamba territory" loading="lazy">
+      <div class="gallery-label"><span>Territory patrol</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Screenshot_2317.png" alt="Black Mamba meet" loading="lazy">
+      <div class="gallery-label"><span>Under the bridge</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Screenshot_1260.png" alt="Black Mamba vehicle" loading="lazy">
+      <div class="gallery-label"><span>Fleet ready</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Screenshot_1484.png" alt="Black Mamba lookout" loading="lazy">
+      <div class="gallery-label"><span>High ground</span></div>
+    </div>
+    <div class="gallery-item tall">
+      <img src="assets/unknWownadadadad.png" alt="Black Mamba member" loading="lazy">
+      <div class="gallery-label"><span>One of us</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/screenshot_3.png" alt="Black Mamba operation" loading="lazy">
+      <div class="gallery-label"><span>Night move</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Screenshot_1256-1.png" alt="Black Mamba gathering" loading="lazy">
+      <div class="gallery-label"><span>Family meeting</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Screenshot_1491.png" alt="Black Mamba streets" loading="lazy">
+      <div class="gallery-label"><span>Street presence</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Screenshot_622.png" alt="Black Mamba vehicle" loading="lazy">
+      <div class="gallery-label"><span>On the move</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Screenshot_546.png" alt="Black Mamba location" loading="lazy">
+      <div class="gallery-label"><span>Safe house</span></div>
+    </div>
+    <div class="gallery-item wide">
+      <img src="assets/Screenshot_1574ddd.png" alt="Black Mamba territory" loading="lazy">
+      <div class="gallery-label"><span>Vespucci beachfront</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/screenshot-1.png" alt="Black Mamba crew" loading="lazy">
+      <div class="gallery-label"><span>Rolling deep</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/dddddddd.png" alt="Black Mamba city view" loading="lazy">
+      <div class="gallery-label"><span>City from the hills</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/unknown76.png" alt="Black Mamba" loading="lazy">
+      <div class="gallery-label"><span>Unknown</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="image-banner">
+  <img src="assets/bnbn.png" alt="">
+  <div class="banner-label fade-in">
+    <p>Zion City</p>
+    <h2>We own the night</h2>
+  </div>
+</div>
+
+<section class="section" id="operations">
+  <p class="section-label fade-in">Operations</p>
+  <h2 class="section-header fade-in">Empire in motion</h2>
+  <div class="ops-grid fade-in">
+    <div class="ops-item">
+      <span class="ops-number">001</span>
+      <span class="ops-category">Arms</span>
+      <h3 class="ops-title">Weapon<br>Distribution</h3>
+      <p class="ops-desc">Controlled supply lines feeding the underground. Quality hardware, trusted sources, no questions asked.</p>
+      <span class="ops-arrow">→</span>
+    </div>
+    <div class="ops-item">
+      <span class="ops-number">002</span>
+      <span class="ops-category">Pharma</span>
+      <h3 class="ops-title">Chemical<br>Logistics</h3>
+      <p class="ops-desc">End-to-end product movement from the mountains to the streets. Pure, uncut, unmatched.</p>
+      <span class="ops-arrow">→</span>
+    </div>
+    <div class="ops-item">
+      <span class="ops-number">003</span>
+      <span class="ops-category">Nightlife</span>
+      <h3 class="ops-title">Underground<br>Venues</h3>
+      <p class="ops-desc">Illegal clubs operating behind unmarked doors. Where money is laundered and alliances are forged in dim light.</p>
+      <span class="ops-arrow">→</span>
+    </div>
+    <div class="ops-item">
+      <span class="ops-number">004</span>
+      <span class="ops-category">Territory</span>
+      <h3 class="ops-title">Street<br>Control</h3>
+      <p class="ops-desc">From Davis to Vespucci, our presence is felt. Every block, every corner — claimed and defended.</p>
+      <span class="ops-arrow">→</span>
+    </div>
+    <div class="ops-item">
+      <span class="ops-number">005</span>
+      <span class="ops-category">Enforcement</span>
+      <h3 class="ops-title">Debt<br>Collection</h3>
+      <p class="ops-desc">Persuasion specialists. Accounts are settled. Promises are kept. Defaults are not tolerated.</p>
+      <span class="ops-arrow">→</span>
+    </div>
+    <div class="ops-item">
+      <span class="ops-number">006</span>
+      <span class="ops-category">Intelligence</span>
+      <h3 class="ops-title">City<br>Surveillance</h3>
+      <p class="ops-desc">Eyes and ears across every district. We know who moves, who talks, and who needs to disappear.</p>
+      <span class="ops-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<section class="fronts fade-in">
+  <p class="section-label">Front Operations</p>
+  <h2 class="section-header">Legitimate face</h2>
+  <div class="fronts-grid">
+    <div class="front-item featured">
+      <div class="front-icon">⬩</div>
+      <h3>Ink & Needle Tattoo</h3>
+      <p>The spiritual heart of our operation. Behind the parlor's walls, deals are made, oaths are sworn, and families gather. Walk in for ink, leave with purpose.</p>
+    </div>
+    <div class="front-item">
+      <div class="front-icon">⬡</div>
+      <h3>Black Mamba Events</h3>
+      <p>Event management company. Concerts, private parties, underground gatherings. The perfect cover for moving product and establishing connections.</p>
+    </div>
+    <div class="front-item">
+      <div class="front-icon">⬢</div>
+      <h3>Mamba Auto Works</h3>
+      <p>Full-service mechanic shop. Vehicles are tuned, tagged, and sometimes disappear entirely. No VIN, no problem.</p>
+    </div>
+  </div>
+</section>
+
+<div class="image-banner">
+  <img src="assets/ChatGPT Image Jul 5, 2026, 03_25_00 PM.png" alt="">
+  <div class="banner-label fade-in">
+    <p>Sacred Mark</p>
+    <h2>Bound in blood</h2>
+  </div>
+</div>
+
+<section class="pact" id="pact">
+  <div class="pact-inner fade-in">
+    <div class="pact-content">
+      <p class="section-label">The Pact</p>
+      <h2>Bound by contract.<br>Sealed in blood.</h2>
+      <p>To join the Black Mamba is to <strong>sign a binding agreement</strong> — drafted and witnessed by current members. This contract grants the family the authority to <span class="danger">permanently eliminate</span> any member deemed disloyal or in violation of the family's terms.</p>
+      <p>For those who break their oath, there is no appeal. The family carries a <strong>ritual knife</strong> — a sacred blade forged to take the lives of those once bound by blood. The deity demands dignity in death, even for traitors.</p>
+    </div>
+    <div class="pact-details">
+      <div class="pact-detail-item">
+        <h4>Article I — Loyalty</h4>
+        <p>Your allegiance belongs to the Mamba above all else. City, blood, and former life — all are secondary.</p>
+      </div>
+      <div class="pact-detail-item">
+        <h4>Article II — The Mark</h4>
+        <p>Once signed, you receive the coiled serpent. This mark is permanent. It identifies you as family. It identifies you as bound.</p>
+      </div>
+      <div class="pact-detail-item">
+        <h4>Article III — The Blade</h4>
+        <p>Betrayal is met with the ritual knife. Only this blade may take a member's life. To die by another hand is to dishonor the deity.</p>
+      </div>
+      <div class="pact-detail-item">
+        <h4>Article IV — Silence</h4>
+        <p>What is seen in the parlor stays in the parlor. What is sworn in blood cannot be spoken to outsiders. Ever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="identify fade-in">
+  <h2>Dressed in <strong>black</strong>.<br>Watch the shadows.</h2>
+  <p>We move among you. A vest, a shirt, a bandana — always black. If you see someone draped in darkness, move with caution. You never know when the Mamba strikes.</p>
+</section>
+
+<section class="cta-section fade-in" id="contact">
+  <h2>The Mamba <span style="color:#66bb6a;">chooses</span></h2>
+  <p class="sub">We do not recruit. We select. If you feel the pull of the serpent, find the parlor. Speak the words. Earn your mark.</p>
+  <a href="https://discord.gg/cNwzeHPp49" class="cta-btn" target="_blank">Find the Parlor</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><img src="assets/logo.png" alt="" style="height:20px;vertical-align:middle;margin-right:8px;">Black<span>Mamba</span></div>
+      <p>Tataviam Mountains · Zion City RP</p>
+    </div>
+    <div class="footer-col">
+      <h4>The Family</h4>
+      <a href="#origins">Origins</a>
+      <a href="#doctrine">Doctrine</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#operations">Operations</a>
+      <a href="#pact">The Pact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Fronts</h4>
+      <p>Ink & Needle Tattoo</p>
+      <p>Black Mamba Events</p>
+      <p>Mamba Auto Works</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-motto">Fear None. Respect Few.</p>
+    <p>Black Mamba © 2026 — Bound in Blood</p>
+    <ul class="footer-social">
+      <li><a href="#">Session</a></li>
+      <li><a href="#">Signal</a></li>
+      <li><a href="#">Proton</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+const cursorGlow = document.getElementById('cursorGlow');
+let mouseX = 0, mouseY = 0;
+let glowX = 0, glowY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateGlow() {
+  glowX += (mouseX - glowX) * 0.06;
+  glowY += (mouseY - glowY) * 0.06;
+  cursorGlow.style.left = glowX + 'px';
+  cursorGlow.style.top = glowY + 'px';
+  requestAnimationFrame(animateGlow);
+}
+animateGlow();
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+function closeMenu() {
+  navLinks.classList.remove('active');
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+const opsItems = document.querySelectorAll('.ops-item');
+opsItems.forEach(item => {
+  item.addEventListener('click', () => {
+    item.style.background = '#0a140a';
+    setTimeout(() => {
+      item.style.background = '';
+    }, 200);
+  });
+});
+
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+
+document.querySelectorAll('.gallery-item img').forEach(img => {
+  img.addEventListener('click', (e) => {
+    e.stopPropagation();
+    lbImg.src = img.src;
+    lb.classList.add('active');
+  });
+});
+
+function closeLightbox() {
+  lb.classList.remove('active');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</body>
+</html>
